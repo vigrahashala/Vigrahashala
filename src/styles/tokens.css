@@ -1,0 +1,104 @@
+/* VigrahaShala Design Tokens. Gold, near-black and cream taken from the template picture Anil supplied, 26 Dec 2026.
+ *
+ * Alternate letterhead/card palette (from _reference/brand/BRIEF.md — DO NOT activate without KV approval):
+ *   gold/bronze: #BF8A3A
+ *   crimson:     #B30226
+ *   cream bg:    #FBF7F0
+ */
+
+@font-face {
+  font-family: 'Anek Latin';
+  src: url('/fonts/anek-latin.woff2') format('woff2');
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+:root {
+  --font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Roboto, "Noto Sans", "Nirmala UI", "Kohinoor Telugu", "Noto Sans Telugu", "Helvetica Neue", Arial, sans-serif;
+  --font-telugu: "Nirmala UI", "Kohinoor Telugu", "Telugu Sangam MN", "Noto Sans Telugu", "Gautami", system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, Menlo, monospace;
+
+  --s1: 2px; --s2: 4px; --s3: 8px; --s4: 12px; --s5: 16px; --s6: 20px; --s7: 24px;
+  --s8: 32px; --s9: 40px; --s10: 48px; --s11: 64px; --s12: 80px; --s13: 96px;
+  --r-xs: 4px; --r-sm: 6px; --r-md: 5px; --r-lg: 5px; --r-xl: 8px; --r-pill: 999px;
+  --motion-fast: 120ms; --motion-base: 200ms; --motion-ease: cubic-bezier(.2,.7,.2,1);
+
+  --bg: #F7F4EC;
+  --surface: #FFFEFC;
+  --surface-2: #EDE7D8;
+  --line: #E0D9C8;
+  --line-strong: #948A75;
+  --text: #1B1712;
+  --text-2: #615A4E;
+  --text-3: #6E6554;
+  --inverse: #15120E;
+  --on-inverse: #FBF7EE;
+  --accent: #80590F;
+  --accent-ink: #FFFFFF;
+  --accent-tint: #F1E5C6;
+  --accent-hover: #67470A;
+  --focus: var(--accent);
+  --collect: #14753C; --collect-tint: #E1F3E7;
+  --check: #8F5300; --check-tint: #FBEFD9;
+  --problem: #C0201A; --problem-tint: #FCE6E4;
+  --printing: #0A62C9; --printing-tint: #E4EEFB;
+  --off: #6B6353; --off-tint: #EFEBE0;
+  --e1: 0 1px 2px rgba(27,23,18,.06), 0 2px 8px rgba(27,23,18,.06);
+  --e2: 0 4px 12px rgba(27,23,18,.10), 0 12px 32px rgba(27,23,18,.12);
+  --e3: 0 12px 40px rgba(27,23,18,.22);
+
+  /* Mobile-first type scale */
+  --fs-display: 46px; --lh-display: 46px;
+  --fs-title-1: 36px; --lh-title-1: 38px;
+  --fs-title-2: 26px; --lh-title-2: 30px;
+  --fs-title-3: 21px;
+  --fs-body: 17px;
+  --fs-small: 15px;
+  --fs-xs: 13px;
+
+  --wrap: 1300px;
+  --gutter: 16px;
+  color-scheme: light;
+}
+
+@media (min-width: 760px) {
+  :root {
+    --fs-display: 80px; --lh-display: 78px;
+    --fs-title-1: 56px; --lh-title-1: 56px;
+    --fs-title-2: 30px; --lh-title-2: 34px;
+    --fs-title-3: 23px;
+    --gutter: 32px;
+  }
+}
+
+@media (min-width: 1700px) { :root { --wrap: 1520px; } }
+@media (min-width: 2200px) { :root { --wrap: 1840px; } }
+
+/* Compatibility aliases matching the existing Astro site */
+:root, .on-night {
+  --cream: var(--surface);
+  --cream-2: var(--surface-2);
+  --paper: var(--surface);
+  --ink: var(--text);
+  --ink-2: var(--text-2);
+  --muted: var(--text-3);
+  --gold: var(--accent);
+  --gold-deep: var(--accent);
+  --gold-soft: var(--accent-tint);
+  --crimson: var(--accent);
+  --crimson-deep: var(--accent-hover);
+  --night: var(--inverse);
+  --night-2: #231D15;
+  --night-line: #3B3226;
+  --night-ink: var(--on-inverse);
+  --night-muted: #CFC6B8;
+  --font-body: var(--font-ui);
+  --font-display: 'Anek Latin', var(--font-ui);
+  --font-brand: var(--font-ui);
+  --fs-hero: var(--fs-display);
+  --fs-h1: var(--fs-title-1);
+  --fs-h2: var(--fs-title-1);
+  --fs-h3: var(--fs-title-3);
+  --radius: var(--r-lg);
+  --shadow: none;
+}

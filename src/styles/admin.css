@@ -1,0 +1,14 @@
+/* Private app & owner pages (/account, /admin, /admin/projects, /status) */
+.admin { padding: 40px 0 64px; }
+.admin .top { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+.admin .panel { padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 16px; display: grid; gap: 14px; }
+.admin .state { padding: 40px; text-align: center; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.admin .kpis { list-style: none; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.admin .kpis li { padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); display: grid; gap: 4px; }
+.admin .kpis span { font-size: .8rem; color: var(--muted); }
+.admin .kpis strong { font-size: 1.8rem; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.admin label { display: grid; gap: 6px; font-size: var(--fs-small); font-weight: 600; }
+.admin input, .admin select, .admin textarea {
+  padding: 11px 12px; border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--bg); font: inherit; width: 100%; max-width: 420px;
+}
+@media (max-width: 640px) { .admin .kpis { grid-template-columns: 1fr 1fr; } }

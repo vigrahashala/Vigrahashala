@@ -1,0 +1,76 @@
+import { site } from './site.js';
+
+// Single source of truth for FAQs shown on the home and service pages AND emitted in FAQPage JSON-LD at prerender time.
+export const serviceFaqs = {
+  '/': [
+    { title: 'What does VigrahaShala do?', body: 'VigrahaShala is a sculpture and 3D printing studio in Manikonda, Hyderabad. We make custom statues, idols, busts, monuments, film props and miniatures, and we offer 3D printing, 3D scanning, mould making and casting.' },
+    { title: 'Where can I get large 3D prints made in Hyderabad?', body: 'At our studio in Manikonda, Hyderabad. We run our own farm of 100+ FDM printers and 15 resin printers. Large pieces are printed in parts and joined, which is how we make statues up to 100 feet.' },
+    { title: 'How much does a custom statue or 3D print cost?', body: 'The price depends on the size, material, finish and number of pieces. Send us photos, a drawing or a 3D file with the size you want, and we reply within one business day with an approach, a timeline and an estimate.' },
+    { title: 'How long does a custom statue take?', body: 'It depends on size, material and finish. A mini bust takes a few weeks; a large statue takes longer. We confirm the timeline with your quote.' },
+    { title: 'What materials and finishes do you offer?', body: 'Bronze, brass, aluminium, FRP (fibreglass), resin and wood. Pieces can have a patina, a gold or metallic finish, or be painted by hand in natural colours.' },
+    { title: 'Can I see the design before you make it?', body: 'Yes. We sculpt it on the computer first. You see the statue from every side and approve it before we make it.' },
+    { title: 'Do you deliver and install statues outside Hyderabad?', body: 'Yes. We work for clients across India. Statues are packed, transported and fixed on the pedestal. Tell us the delivery city when you ask for a quote.' },
+    { title: 'Where is your studio, and can I visit?', body: `We are at ${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postalCode}. Please call or WhatsApp ${site.phones[0].label} before you visit.` },
+  ],
+  '/custom': [
+    { title: 'Which material should I choose?', body: 'Tell us where it will stand and your budget. Outdoors, bronze or aluminium last longest; FRP and composite cost less; resin and printed figures suit indoor pieces. We will suggest the right one.' },
+    { title: 'How large can you go?', body: 'From a 6 inch idol to a 100 foot monument. Large statues are made in sections and joined on site.' },
+    { title: 'Can you make 2 copies of a statue, or more?', body: 'Yes. From one master we make a mould and cast as many pieces as you need. We have made batches of 1,000.' },
+    { title: 'Can you make a bust of my father or mother?', body: 'Yes. Send the clearest photos you have, from different angles if possible. You see the digital sculpt and approve the likeness before we make it.' },
+    { title: 'Can it be in natural colour?', body: 'Yes. We can paint skin, hair and clothes in natural colours, or give a bronze, gold or marble finish.' },
+    { title: 'How long does it take?', body: 'It depends on size, material and finish. A mini bust takes a few weeks; a large statue takes longer. We confirm the timeline with your quote.' },
+  ],
+  '/bronze-statues': [
+    { title: 'Who makes bronze statues in Hyderabad?', body: 'VigrahaShala does, at our studio in Manikonda, Hyderabad. We sculpt from your photos, cast in bronze by the lost-wax method and finish by hand, for clients across India.' },
+    { title: 'How much does a bronze statue cost?', body: 'It depends on the height, the pose, the detail and the number of pieces. Bronze costs more than FRP because of the metal and the casting work. Send us photos and the height, and we reply within one business day with an estimate.' },
+    { title: 'Is bronze or brass better for an outdoor statue?', body: 'Bronze. It does not rust and its colour ages well outdoors. Brass has a bright gold shine, so it suits temple idols and gifts that can be polished.' },
+    { title: 'Does a bronze statue need care?', body: 'Very little. Dust it, wash it with plain water and give it a coat of wax from time to time. The patina slowly gets deeper with age.' },
+    { title: 'Can you make a bronze bust from old photos?', body: 'Yes. Send the clearest photos you have, from different angles if possible. You see the digital sculpt and approve the likeness before we cast anything.' },
+  ],
+  '/frp-statues': [
+    { title: 'What is an FRP statue?', body: 'FRP means fibre reinforced plastic, also called fibre or fibreglass. Layers of glass fibre and resin are built up inside a mould, which gives a light, hollow and strong statue.' },
+    { title: 'Can an FRP statue stay outdoors?', body: 'Yes. We give outdoor statues a protective coat and an inner steel frame when they are large. Sun and rain wear paint over the years, so plan to repaint it at some point.' },
+    { title: 'Is FRP cheaper than bronze?', body: 'Yes. FRP costs less than bronze at the same size, and it is lighter to transport and fix. Send us the height and finish and we will give you an estimate for either one.' },
+    { title: 'Can a fibre statue look like bronze or marble?', body: 'Yes. We can finish it in a bronze, gold or marble look, or paint it by hand in natural colours.' },
+    { title: 'Can you make many copies of one fibre statue?', body: 'Yes. Once the mould is made we can cast as many copies as you need, and the cost of each piece comes down as the number grows.' },
+  ],
+  '/temple-idols': [
+    { title: 'Do you follow the traditional proportions for idols?', body: 'Yes. We sculpt deities to the traditional proportions (tala). You can also ask your priest or sthapati to check the sculpt before you approve it.' },
+    { title: 'Which material is best for a home idol?', body: 'Brass and bronze are the usual choice for worship at home and last for generations. Resin and FRP cost less and can be painted in full colour.' },
+    { title: 'What sizes of idols can you make?', body: 'From 6 inch idols for the home to 30 ft statues for temple grounds.' },
+    { title: 'Can you copy the idol in our temple?', body: "Yes. We can 3D scan it at the temple with light, without touching it, and follow the temple's customs. The copy can be the same size, smaller or larger." },
+    { title: 'Can we order many idols of the same design?', body: 'Yes. From one master we make a mould and cast as many as you need, in brass, resin or FRP.' },
+  ],
+  '/film-props': [
+    { title: 'Can you work from just one picture?', body: 'Yes. One clear picture is enough to start. More angles help, and you approve the 3D model before we print.' },
+    { title: 'Can you meet a shoot schedule?', body: 'Yes. Our own printer farm prints many parts at once. Tell us the shoot date first and we plan around it.' },
+    { title: 'Can you make many copies of a prop?', body: 'Yes. We print or mould as many as you need, and make lighter or softer stunt copies for action scenes.' },
+    { title: 'Do you sign NDAs?', body: "Yes. We keep unreleased designs confidential and sign your production's NDA before you share material." },
+    { title: 'Can you work on location?', body: 'Yes. We can scan actors or objects on set, and deliver and fix large pieces on location.' },
+  ],
+  '/3d-printing': [
+    { title: "I don't have a 3D file. Can you still print it?", body: 'Yes. We can sculpt it digitally from photos or drawings, or 3D scan an existing piece, and then print it.' },
+    { title: 'How fast can you print?', body: 'Much faster than a single printer: we split the job into parts and print them all at once on 100+ printers, day and night. We confirm the date with your quote.' },
+    { title: 'Do you take bulk or production 3D printing orders?', body: 'Yes. We are a 3D print farm in Hyderabad with 100+ FDM printers and 15 resin printers, so we can print many copies of one part, or many different parts, at the same time. For very large quantities we may suggest printing one master and casting the copies from a mould.' },
+    { title: 'What can you 3D print?', body: 'Statues, busts, idols, life-size figures, film props, trophies, miniatures, temple and architectural models, and masters for moulds and metal casting. You can also send your own STL or OBJ file.' },
+    { title: 'How big can you print?', body: 'There is no real limit. Large pieces are printed in parts and joined, which is how we make statues up to 100 feet.' },
+    { title: 'What file formats do you accept?', body: 'STL and OBJ are best. Send what you have and we will tell you if it needs repair.' },
+    { title: 'Do you only print, or finish too?', body: 'Both. Take the raw print, have it made ready to paint, or let us finish it fully to studio standard.' },
+    { title: 'Is my file kept private?', body: 'Yes. Your files are used only for your order and are never shared or sold.' },
+  ],
+  '/3d-scanning': [
+    { title: 'Which scanner do you use?', body: 'An EinScan Pro HD handheld scanner with the colour module. It captures fine detail such as ornaments and carving edges, and the true colour of the surface.' },
+    { title: 'Can you scan on location?', body: 'Yes. For idols in temples, statues, monuments and film sets we scan on site. Tell us the location and size when you enquire.' },
+    { title: 'Can you align scans made by someone else?', body: 'Yes. Send the scan files from any scanner. We align them with our own tool, review them and tell you if anything is missing.' },
+    { title: 'Does scanning touch or harm the idol?', body: "No. Scanning captures the surface with light, so nothing touches the piece. We handle sacred idols with care and follow the temple's customs." },
+    { title: 'Can a scan be scaled up or down?', body: 'Yes. A good scan can be made into a miniature or enlarged into a monument.' },
+    { title: 'Who owns the scan?', body: 'You do. Your scan is used only for your order and is never shared or sold.' },
+  ],
+  '/moulds': [
+    { title: 'How many copies can one mould give?', body: 'It depends on the material and the detail. A silicone mould usually gives many copies; for very large batches we make more than one mould so the quality stays the same.' },
+    { title: 'Which material should I choose?', body: 'FRP for large and outdoor pieces on a budget, resin for small detailed pieces, POP for low-cost painted pieces, and bronze, brass or aluminium for pieces that must last for ever.' },
+    { title: 'Can you copy an old idol or statue?', body: 'Yes. We can 3D scan it without touching it, or take a mould directly if it is safe to do so, then cast new copies.' },
+    { title: 'Do you keep my mould?', body: 'Yes, we can store your mould so you can order more copies later.' },
+    { title: 'Can I order just 2 copies?', body: 'Yes. Small orders are fine; the cost per piece comes down as the number grows.' },
+  ],
+};

@@ -1,0 +1,7 @@
+# Every search engine and AI assistant may read the public pages.
+# Pages that should stay out of Google carry a "noindex" tag instead of being blocked here,
+# because Google can only obey that tag if it is allowed to open the page.
+User-agent: *
+Allow: /
+
+Sitemap: https://www.vigrahashala.com/sitemap.xml

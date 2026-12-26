@@ -1,0 +1,14 @@
+{
+  "name": "VigrahaShala",
+  "short_name": "VigrahaShala",
+  "description": "Sculpture design and advanced manufacturing studio in Hyderabad — devotional idols, monuments, 3D printing, 3D scanning, film props, moulds and bronze casting.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F3F4F6",
+  "theme_color": "#8A4F1D",
+  "lang": "en-IN",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

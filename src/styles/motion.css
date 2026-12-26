@@ -1,0 +1,25 @@
+/* Movement on scroll. global.css switches all of it off for people who ask for less motion. */
+[data-rv='wait'] { opacity: 0; }
+[data-rv='in'] { animation: rise 800ms calc(var(--i, 0) * 80ms) var(--motion-ease) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(36px); } to { opacity: 1; transform: none; } }
+
+/* FAQ answers slide open where the browser can do it */
+@supports (interpolate-size: allow-keywords) {
+  .qa { interpolate-size: allow-keywords; }
+  .qa details::details-content { height: 0; overflow: clip; transition: height 320ms var(--motion-ease), content-visibility 320ms allow-discrete; }
+  .qa details[open]::details-content { height: auto; }
+}
+
+/* Tied to the scroll position. Browsers without this feature show the finished state. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .film-frame { animation: film-open linear both; animation-timeline: view(); animation-range: entry 10% cover 48%; }
+    .film-frame > * { animation: film-zoom linear both; animation-timeline: view(); animation-range: entry 0% cover 60%; }
+    .visit > img, .duo-item img { animation: drift linear both; animation-timeline: view(); }
+    .f-tag { animation: tag-in linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+  }
+}
+@keyframes film-open { from { clip-path: inset(14% 22% 6% 22%); } to { clip-path: inset(0); } }
+@keyframes film-zoom { from { transform: scale(1.18); } to { transform: none; } }
+@keyframes drift { from { object-position: 50% 15%; scale: 1.12; } to { scale: 1; } }
+@keyframes tag-in { from { transform: translateX(6%); opacity: .2; } to { transform: none; opacity: 1; } }
