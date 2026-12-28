@@ -1,0 +1,74 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/quote", "destination": "/contact", "permanent": true },
+    { "source": "/portfolio", "destination": "/#monuments", "permanent": true },
+    { "source": "/process", "destination": "/", "permanent": true },
+    { "source": "/industries", "destination": "/about", "permanent": true },
+    { "source": "/technology", "destination": "/3d-printing", "permanent": true },
+    { "source": "/blog", "destination": "/", "permanent": true },
+    { "source": "/blog/lost-wax-casting-step-by-step", "destination": "/bronze-statues", "permanent": true },
+    { "source": "/blog/hand-carve-vs-3d-print-temple-bracket", "destination": "/3d-printing", "permanent": true },
+    { "source": "/blog/scaling-sanctum-idol-to-monumental-statue", "destination": "/temple-idols", "permanent": true },
+    { "source": "/blog/agama-shastra-proportions", "destination": "/temple-idols", "permanent": true },
+    { "source": "/blog/gold-leaf-101-what-real-gilding-involves", "destination": "/custom", "permanent": true },
+    { "source": "/blog/illuminated-temple-model-foundation-ceremony", "destination": "/custom", "permanent": true },
+    { "source": "/services/idol-sculpting", "destination": "/temple-idols", "permanent": true },
+    { "source": "/services/temple-models", "destination": "/custom", "permanent": true },
+    { "source": "/services/portrait-busts", "destination": "/custom", "permanent": true },
+    { "source": "/services/wood-carving", "destination": "/custom", "permanent": true },
+    { "source": "/services/gilding-finishing", "destination": "/custom", "permanent": true },
+    { "source": "/services/bronze-casting", "destination": "/bronze-statues", "permanent": true },
+    { "source": "/services/mould-making", "destination": "/moulds", "permanent": true },
+    { "source": "/services/3d-printing", "destination": "/3d-printing", "permanent": true },
+    { "source": "/services/character-collectibles", "destination": "/film-props", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Content-Security-Policy", "value": "frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(self), geolocation=()" },
+        { "key": "Strict-Transport-Security", "value": "max-age=63072000" }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/images/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=2592000, stale-while-revalidate=86400" }
+      ]
+    },
+    {
+      "source": "/videos/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=2592000, stale-while-revalidate=86400" }
+      ]
+    },
+    {
+      "source": "/brand/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    }
+  ]
+}
