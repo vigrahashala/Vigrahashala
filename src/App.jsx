@@ -6,6 +6,7 @@ import Footer from './components/Footer.jsx';
 import WhatsAppFloat from './components/WhatsAppFloat.jsx';
 import PopMessage from './components/PopMessage.jsx';
 import BackToTop from './components/BackToTop.jsx';
+import ContactChooser from './components/ContactChooser.jsx';
 import SeoHead from './components/SeoHead.jsx';
 import { showProducts } from './data/site.js';
 import { getSeoForPath } from './data/seo.js';
@@ -87,6 +88,7 @@ export default function App() {
       <PopMessage />
       <BackToTop />
       <WhatsAppFloat />
+      <ContactChooser />
     </>
   );
 }

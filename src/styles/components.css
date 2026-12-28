@@ -516,3 +516,13 @@
 .lightbox .lb-prev { left: 20px; top: 50%; transform: translateY(-50%); }
 .lightbox .lb-next { right: 20px; top: 50%; transform: translateY(-50%); }
 .lb-trigger { background: none; border: 0; padding: 0; width: 100%; text-align: left; color: inherit; cursor: pointer; }
+
+/* Email and phone chooser (ContactChooser.jsx) */
+.contact-dialog { margin: auto; padding: 0; width: min(380px, calc(100vw - 32px)); border: 1px solid var(--line); border-radius: var(--r-xl); background: var(--surface); color: var(--text); box-shadow: var(--e3); }
+.contact-dialog::backdrop { background: rgba(21, 18, 14, .6); }
+.contact-box { position: relative; display: grid; gap: 10px; padding: 24px; }
+.contact-box h2 { margin: 0; font-size: var(--fs-title-2); line-height: var(--lh-title-2); }
+.contact-value { margin: 0 0 8px; color: var(--text-2); overflow-wrap: anywhere; user-select: all; }
+.contact-box .btn { width: 100%; justify-content: center; }
+.contact-close { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--text-2); cursor: pointer; }
+.contact-close:hover { color: var(--accent); }

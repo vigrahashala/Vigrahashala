@@ -14,7 +14,7 @@ export const services = [
       { img: '/images/work/ambedkar-gold-mini.jpg', alt: 'Gold-finish miniature Ambedkar statue', pos: 'center 40%', tag: '12 to 18 inch', title: 'Mini statue', body: 'A full figure for desks, offices and gifts. In gold finish, metal, resin or full colour.' },
       { img: '/images/gold-sage-bust.jpg', alt: 'Gilded miniature sage bust', pos: 'center 30%', tag: '12 to 14 inch', title: 'Mini bust', body: 'Head and shoulders for memorial corners, gifts and award shelves.' },
       { img: '/images/ysr-bust.jpg', alt: 'Memorial portrait bust', pos: 'center 25%', tag: '24 to 30 inch', title: 'Bust', body: 'For homes, schools, offices and memorials, on a pedestal. Larger than life if you need.' },
-      { img: '/images/monuments/rajiv.jpg', alt: 'Full-scale bronze monument statue', pos: 'center 25%', tag: '6 ft to 100 ft', title: 'Full statue', body: 'Standing, sitting or on horseback, for road circles, parks, campuses and temples.', link: { href: '/bronze-statues', label: 'Bronze statues' } },
+      { img: '/images/monuments/rajiv.jpg', alt: 'Full-scale bronze monument statue', pos: 'center 25%', tag: '6 ft to 100 ft', title: 'Full statue', body: 'Standing, sitting or on horseback, for road circles, parks, campuses and temples.', link: { href: '/bronze-statues', label: 'Bronze statues', enquireAs: 'Bronze statue' } },
       { img: '/images/work/lakshmi-narayana.jpg', alt: 'Lakshmi Narayana temple deity idols', pos: 'center 40%', tag: '6 inch to 30 ft', title: 'Deity idols', body: 'Temple and home idols made true to traditional proportions and iconography.', link: { href: '/temple-idols', label: 'Temple and God idols' } },
       { img: '/videos/work/bronze-busts.jpg', alt: 'Two bronze portrait busts being finished by hand', pos: 'center 45%', tag: 'From your photos', title: 'Your family and gurus', body: 'Parents, grandparents, gurus and founders. A true likeness from your photos, in metal or natural colour.' },
     ],
@@ -87,16 +87,16 @@ export const services = [
       { img: '/images/ganesha-statue.jpg', alt: 'Large white dancing Ganesha statue outdoors', pos: 'center 30%', tag: 'Large & strong', title: 'FRP / fibreglass', body: 'Light, strong copies for big statues, outdoor pieces and set props. Painted or metal finish.', link: { href: '/frp-statues', label: 'FRP and fibre statues' } },
       { img: '/images/work/trophies-gold.jpg', alt: 'Rows of gold finish trophies', pos: 'center 50%', tag: 'Fine detail', title: 'Resin & PU casting', body: 'Crisp, hard copies for mini busts, trophies, idols and collectibles.' },
       { img: '/images/work/relief-paint.jpg', alt: 'Cast temple relief being painted by hand', pos: 'center 40%', tag: 'Low cost', title: 'POP & plaster', body: 'Quick, low-cost copies for murals, panels and models that will be painted.' },
-      { img: '/images/bronze-nandi-shiva-parvati.jpg', alt: 'Shiva and Parvathi on Nandi in patinated bronze', pos: 'center 50%', tag: 'Lasts for ever', title: 'Bronze, brass & aluminium', body: 'Metal casting from the same master, then chased, polished and given a patina.', link: { href: '/bronze-statues', label: 'Bronze statues' } },
+      { img: '/images/bronze-nandi-shiva-parvati.jpg', alt: 'Shiva and Parvathi on Nandi in patinated bronze', pos: 'center 50%', tag: 'Lasts for ever', title: 'Bronze, brass & aluminium', body: 'Metal casting from the same master, then chased, polished and given a patina.', link: { href: '/bronze-statues', label: 'Bronze statues', enquireAs: 'Bronze statue' } },
     ],
   },
 ];
 
 // Pages about one kind of statue, linked from the footer and from the cards above.
 export const statuePages = [
-  { href: '/bronze-statues', label: 'Bronze statues' },
-  { href: '/frp-statues', label: 'FRP & fibre statues' },
-  { href: '/temple-idols', label: 'Temple & God idols' },
+  { href: '/bronze-statues', label: 'Bronze statues', enquireAs: 'Bronze statue' },
+  { href: '/frp-statues', label: 'FRP & fibre statues', enquireAs: 'FRP statue' },
+  { href: '/temple-idols', label: 'Temple & God idols', enquireAs: 'Temple or home idol' },
 ];
 
 export const getService = (id) => services.find((s) => s.id === id);

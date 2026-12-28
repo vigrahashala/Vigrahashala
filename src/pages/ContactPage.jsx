@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useSearchParams, Link } from 'react-router-dom';
+import { useLocation, useSearchParams, Link } from 'react-router-dom';
 import Breadcrumbs from '../components/Breadcrumbs.jsx';
 import UiIcon from '../components/UiIcon.jsx';
 import { site, showProducts } from '../data/site.js';
@@ -76,8 +76,10 @@ const nextSteps = [
 
 export default function ContactPage() {
   const [params] = useSearchParams();
+  const { hash, key } = useLocation();
   const [service, setService] = useState('');
   const [email, setEmail] = useState('');
+  const [reach, setReach] = useState(reachOptions[0].value);
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState(null);
   const [copiedKey, setCopiedKey] = useState('');
@@ -85,7 +87,14 @@ export default function ContactPage() {
   useEffect(() => {
     const pre = params.get('service');
     if (pre && pre in hints) setService(pre);
+    const how = params.get('reach');
+    if (reachOptions.some((r) => r.value === how)) setReach(how);
   }, [params]);
+
+  // Links to #brief open at the form, also when the visitor is already on this page.
+  useEffect(() => {
+    if (hash === '#brief') document.getElementById('brief').scrollIntoView({ behavior: 'instant' });
+  }, [hash, key]);
 
   useEffect(() => {
     if (!authEnabled) return;
@@ -167,6 +176,7 @@ export default function ContactPage() {
     if (ref || sent) {
       form.reset();
       setService('');
+      setReach(reachOptions[0].value);
       setResult({
         kind: 'ok',
         text: ref
@@ -229,7 +239,7 @@ export default function ContactPage() {
 
       <section className="section-tight">
         <div className="wrap contact-layout">
-          <form className="contact-form" onSubmit={onSubmit} noValidate>
+          <form id="brief" className="contact-form" onSubmit={onSubmit} noValidate>
             <div className="f-head">
               <div className="f-head-row">
                 <span className="f-ico">
@@ -270,10 +280,11 @@ export default function ContactPage() {
 
             <div className="row">
               <label>
-                <span>Email</span>
+                <span>Email{reach === 'Email' && <> <span className="req">*</span></>}</span>
                 <input
                   name="email"
                   type="email"
+                  required={reach === 'Email'}
                   autoComplete="email"
                   placeholder="you@example.com"
                   value={email}
@@ -289,9 +300,9 @@ export default function ContactPage() {
             <fieldset className="reach">
               <legend>Best way to reach you</legend>
               <div className="pills">
-                {reachOptions.map((r, i) => (
+                {reachOptions.map((r) => (
                   <label className="pill" key={r.value}>
-                    <input type="radio" name="reach" value={r.value} defaultChecked={i === 0} />
+                    <input type="radio" name="reach" value={r.value} checked={reach === r.value} onChange={() => setReach(r.value)} />
                     <span>
                       <UiIcon name={r.icon} size={16} />
                       <span>{r.value}</span>
