@@ -15,6 +15,7 @@ export default function Frame() {
   const [open, setOpen] = useState(false);
   const up = useRef(null);
   const [away, setAway] = useState(false); // scrolled past the first screen
+  const [down, setDown] = useState(false); // still reading downwards
   // Cards marked data-tilt lean towards the pointer in 3D and catch a little light.
   useEffect(() => {
     if (calm() || !window.matchMedia('(hover: hover)').matches) return undefined;
@@ -35,7 +36,11 @@ export default function Frame() {
     return () => document.removeEventListener('pointermove', lean);
   }, []);
   useEffect(() => {
+    let last = window.scrollY;
     const look = () => {
+      const y = window.scrollY;
+      const end = y + window.innerHeight > document.documentElement.scrollHeight - 200;
+      if (end || Math.abs(y - last) > 6) { setDown(!end && y > last); last = y; }
       setAway(window.scrollY > window.innerHeight * 0.7);
       up.current.style.setProperty('--p', window.scrollY / Math.max(document.documentElement.scrollHeight - window.innerHeight, 1));
     };
@@ -71,7 +76,7 @@ export default function Frame() {
       </header>
       <main id="main"><Outlet /></main>
       <Footer />
-      <button ref={up} type="button" className={`up ${away ? 'away' : ''} ${pathname === '/contact' ? 'low' : ''}`} aria-label="Go to the top" onClick={() => { window.scrollTo({ top: 0 }); document.querySelector('.logo').focus({ preventScroll: true }); }}><Icon name="up" size={22} /></button>
+      <button ref={up} type="button" className={`up ${away ? 'away' : ''} ${down ? 'down' : ''} ${pathname === '/contact' ? 'low' : ''}`} aria-label="Go to the top" onClick={() => { window.scrollTo({ top: 0 }); document.querySelector('.logo').focus({ preventScroll: true }); }}><Icon name="up" size={22} /></button>
       <ProjectPopup />
       {pathname !== '/contact' && <Dock away={away} />}
     </>
