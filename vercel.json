@@ -7,26 +7,38 @@
   "trailingSlash": false,
   "redirects": [
     { "source": "/quote", "destination": "/contact", "permanent": true },
-    { "source": "/portfolio", "destination": "/#monuments", "permanent": true },
+    { "source": "/portfolio", "destination": "/gallery", "permanent": true },
     { "source": "/process", "destination": "/", "permanent": true },
     { "source": "/industries", "destination": "/about", "permanent": true },
-    { "source": "/technology", "destination": "/3d-printing", "permanent": true },
+    { "source": "/technology", "destination": "/services#3d-printing", "permanent": true },
     { "source": "/blog", "destination": "/", "permanent": true },
-    { "source": "/blog/lost-wax-casting-step-by-step", "destination": "/bronze-statues", "permanent": true },
-    { "source": "/blog/hand-carve-vs-3d-print-temple-bracket", "destination": "/3d-printing", "permanent": true },
-    { "source": "/blog/scaling-sanctum-idol-to-monumental-statue", "destination": "/temple-idols", "permanent": true },
-    { "source": "/blog/agama-shastra-proportions", "destination": "/temple-idols", "permanent": true },
-    { "source": "/blog/gold-leaf-101-what-real-gilding-involves", "destination": "/custom", "permanent": true },
-    { "source": "/blog/illuminated-temple-model-foundation-ceremony", "destination": "/custom", "permanent": true },
-    { "source": "/services/idol-sculpting", "destination": "/temple-idols", "permanent": true },
-    { "source": "/services/temple-models", "destination": "/custom", "permanent": true },
-    { "source": "/services/portrait-busts", "destination": "/custom", "permanent": true },
-    { "source": "/services/wood-carving", "destination": "/custom", "permanent": true },
-    { "source": "/services/gilding-finishing", "destination": "/custom", "permanent": true },
-    { "source": "/services/bronze-casting", "destination": "/bronze-statues", "permanent": true },
-    { "source": "/services/mould-making", "destination": "/moulds", "permanent": true },
-    { "source": "/services/3d-printing", "destination": "/3d-printing", "permanent": true },
-    { "source": "/services/character-collectibles", "destination": "/film-props", "permanent": true }
+    { "source": "/blog/lost-wax-casting-step-by-step", "destination": "/services#sculptures", "permanent": true },
+    { "source": "/blog/hand-carve-vs-3d-print-temple-bracket", "destination": "/services#3d-printing", "permanent": true },
+    { "source": "/blog/scaling-sanctum-idol-to-monumental-statue", "destination": "/services#sculptures", "permanent": true },
+    { "source": "/blog/agama-shastra-proportions", "destination": "/services#sculptures", "permanent": true },
+    { "source": "/blog/gold-leaf-101-what-real-gilding-involves", "destination": "/services#sculptures", "permanent": true },
+    { "source": "/blog/illuminated-temple-model-foundation-ceremony", "destination": "/services#sculptures", "permanent": true },
+    { "source": "/services/idol-sculpting", "destination": "/services#sculptures", "permanent": true },
+    { "source": "/services/temple-models", "destination": "/services#sculptures", "permanent": true },
+    { "source": "/services/portrait-busts", "destination": "/services#sculptures", "permanent": true },
+    { "source": "/services/wood-carving", "destination": "/services#sculptures", "permanent": true },
+    { "source": "/services/gilding-finishing", "destination": "/services#sculptures", "permanent": true },
+    { "source": "/services/bronze-casting", "destination": "/services#sculptures", "permanent": true },
+    { "source": "/services/mould-making", "destination": "/services#moulds", "permanent": true },
+    { "source": "/services/3d-printing", "destination": "/services#3d-printing", "permanent": true },
+    { "source": "/services/character-collectibles", "destination": "/services#film-props", "permanent": true },
+    { "source": "/custom", "destination": "/services#sculptures", "permanent": true },
+    { "source": "/temple-idols", "destination": "/services#sculptures", "permanent": true },
+    { "source": "/bronze-statues", "destination": "/services#sculptures", "permanent": true },
+    { "source": "/frp-statues", "destination": "/services#sculptures", "permanent": true },
+    { "source": "/3d-printing", "destination": "/services#3d-printing", "permanent": true },
+    { "source": "/film-props", "destination": "/services#film-props", "permanent": true },
+    { "source": "/3d-scanning", "destination": "/services#3d-scanning", "permanent": true },
+    { "source": "/moulds", "destination": "/services#moulds", "permanent": true },
+    { "source": "/products", "destination": "/gallery", "permanent": true },
+    { "source": "/products/:category", "destination": "/gallery", "permanent": true },
+    { "source": "/enquiry", "destination": "/contact", "permanent": true },
+    { "source": "/product/:slug", "destination": "/gallery", "permanent": true }
   ],
   "headers": [
     {
@@ -34,14 +46,14 @@
       "headers": [
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
-        { "key": "Content-Security-Policy", "value": "frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com" },
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; frame-src 'none'; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" },
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(self), geolocation=()" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
         { "key": "Strict-Transport-Security", "value": "max-age=63072000" }
       ]
     },
     {
-      "source": "/assets/(.*)",
+      "source": "/app/(.*)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
       ]

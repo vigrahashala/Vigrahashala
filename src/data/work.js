@@ -1,0 +1,53 @@
+// Statues standing in public places.
+export const monuments = [
+  { img: "/images/monuments/shivaji.jpg", name: "Chhatrapati Shivaji", place: "12 ft on horse · road junction", alt: "Bronze statue of Chhatrapati Shivaji on horseback with a raised sword, on a granite pedestal at a road junction" },
+  { img: "/images/monuments/rajiv.jpg", name: "Rajiv Gandhi", place: "9 ft · road circle", alt: "Bronze statue of Rajiv Gandhi waving, on a round granite pedestal in a road circle" },
+  { img: "/images/monuments/buddha.jpg", name: "Standing Buddha", place: "16 ft · in a lake", alt: "Bronze standing Buddha on a lotus base in the middle of a lake" },
+  { img: "/images/monuments/ekalavya.jpg", name: "Ekalavya", place: "10 ft · road junction", alt: "Bronze statue of Ekalavya drawing his bow at a road junction" },
+  { img: "/images/monuments/nehru.jpg", name: "Jawaharlal Nehru", place: "9 ft · public park", alt: "Bronze statue of Jawaharlal Nehru with a raised hand, in a park" },
+  { img: "/images/monuments/dhyanchand.jpg", name: "Dhyan Chand", place: "Life size · sports park", alt: "Bronze statue of hockey player Dhyan Chand on a granite base with flowers" },
+  { img: "/images/monuments/madhusudan.jpg", name: "Madhusudan Reddy", place: "Road junction", alt: "Bronze statue of a leader with joined hands, at a road junction" },
+  { img: "/images/monuments/thoranam.jpg", name: "Kakatiya Thoranam", place: "12 ft · park, with the national flag", alt: "Carved Kakatiya Thoranam arch with four pillars in a park, with the Indian flag behind it" },
+  { img: "/images/monuments/ayyappa.jpg", name: "Lord Ayyappa", place: "16 ft · temple courtyard", alt: "Gold seated Ayyappa on a carved granite pedestal in a Kerala-style temple courtyard" },
+  { img: "/images/monuments/ambedkar.jpg", name: "Dr. B. R. Ambedkar", place: "8 ft · road circle", alt: "Bronze statue of Dr. B. R. Ambedkar pointing forward, holding a book, at a road circle" },
+  { img: "/images/monuments/alluri.jpg", name: "Alluri Sitarama Raju", place: "Public park", alt: "Bronze statue of Alluri Sitarama Raju raising an arrow and holding a bow, in a park below green hills" },
+];
+
+// Everything in the gallery, with the service it belongs to.
+export const kinds = [
+  { id: "printing", label: "3D printing" },
+  { id: "scanning", label: "3D scanning" },
+  { id: "design", label: "3D design" },
+  { id: "moulding", label: "Moulds" },
+  { id: "sculptures", label: "Statues & props" },
+  { id: "gifts", label: "Gifts" },
+];
+export const gallery = [
+  { of: "printing", src: "/images/work/bust-print.jpg", title: "Statue body, printed in parts and joined" },
+  { of: "sculptures", src: "/images/monuments/shivaji.jpg", title: "Chhatrapati Shivaji, 12 ft on horse" },
+  { of: "scanning", src: "/images/work/scan-narasimha.jpg", title: "Lakshmi Narasimha, 3D scan" },
+  { of: "moulding", src: "/images/work/brass-batch.jpg", title: "Brass idols from one mould" },
+  { of: "design", src: "/images/work/kantara-model.jpg", title: "Trident warrior, 3D model" },
+  { of: "gifts", src: "/images/work/trophy-purple.jpg", title: "Purple bird trophy" },
+  { of: "printing", src: "/images/work/print-colour-tall.jpg", title: "Tall statue, each colour one printed part" },
+  { of: "sculptures", src: "/images/monuments/ekalavya.jpg", title: "Ekalavya, 10 ft bronze" },
+  { of: "scanning", src: "/images/work/scan-yali.jpg", title: "Temple yali bracket, 3D scan" },
+  { of: "moulding", src: "/images/work/ambedkar-batch.jpg", title: "Dr. B. R. Ambedkar, cast in a batch" },
+  { of: "design", src: "/images/work/model-file.jpg", title: "Portrait head, 3D model" },
+  { of: "gifts", src: "/images/work/trophies-gold.jpg", title: "Gold finish trophies" },
+  { of: "printing", src: "/images/work/print-dragon.jpg", title: "Life-size printed dragon" },
+  { of: "sculptures", src: "/images/kantara-trophy-statue.jpg", title: "Kantara trophy" },
+  { of: "scanning", src: "/images/work/scan-krishna.jpg", title: "Krishna idol, 3D scan" },
+  { of: "moulding", src: "/images/work/brass-finish.jpg", title: "Finishing a metal casting by hand" },
+  { of: "design", src: "/images/explain/nehru-clay.webp", title: "Jawaharlal Nehru, 3D model" },
+  { of: "gifts", src: "/images/work/ambedkar-gold-mini.jpg", title: "Mini statue in gold finish" },
+  { of: "printing", src: "/images/work/shiva-green.jpg", title: "Shiva head, fresh off the printer" },
+  { of: "sculptures", src: "/images/work/prop-rifles.jpg", title: "Film prop rifles" },
+  { of: "scanning", src: "/images/work/scan-lion.jpg", title: "Lion medallion, 3D scan" },
+  { of: "moulding", src: "/videos/work/bronze-busts.jpg", title: "Two busts in bronze" },
+  { of: "design", src: "/images/explain/madhusudan-clay.webp", title: "Standing figure, 3D model" },
+  { of: "gifts", src: "/images/work/temple-gold-mini.jpg", title: "Small gold temple model" },
+  { of: "printing", src: "/images/work/print-tower.jpg", title: "Temple tower, printed in sections" },
+  { of: "sculptures", src: "/images/work/mini-temple.jpg", title: "Lit temple miniature" },
+  ...monuments.filter((m) => !/shivaji|ekalavya/.test(m.img)).map((m) => ({ of: 'sculptures', src: m.img, title: `${m.name}, ${m.place}` })),
+];
